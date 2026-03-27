@@ -1,0 +1,33 @@
+# Massive IA - Requirements
+# Python 3.10 requis
+# PyTorch installe separement via --index-url (voir script d'install)
+
+# === Serveur & API ===
+fastapi==0.115.*
+uvicorn[standard]==0.34.*
+python-multipart==0.0.18
+pydantic==2.10.*
+pydantic-settings==2.7.*
+python-dotenv==1.0.*
+pyyaml==6.0.*
+httpx==0.28.*           # Client HTTP async pour appeler ComfyUI
+websockets==14.1        # WebSocket pour le suivi ComfyUI
+
+# === Interface Gradio (Eric) ===
+gradio==5.20.*
+
+# === Traitement Image (CPU) ===
+opencv-contrib-python==4.11.*
+numpy==1.26.*           # Compatible Python 3.10 + OpenCV
+Pillow==11.1.*
+scikit-image==0.24.*    # Utilitaires image complementaires
+
+# === Utilitaires ===
+aiofiles==24.1.*
+loguru==0.7.*           # Logging avance
+tqdm==4.67.*
+
+# === Dev / Tests ===
+pytest==8.3.*
+pytest-asyncio==0.25.*
+ruff==0.9.*             # Linter rapide

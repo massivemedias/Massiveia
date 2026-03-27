@@ -1,0 +1,59 @@
+# Massive IA - Configuration globale
+# Ce fichier contient les parametres par defaut.
+# Les variables d'environnement (.env) ont priorite.
+
+server:
+  fastapi:
+    host: "0.0.0.0"
+    port: 8000
+    workers: 1
+  gradio:
+    host: "0.0.0.0"
+    port: 7860
+
+comfyui:
+  host: "127.0.0.1"
+  port: 8188
+  timeout: 300  # secondes, SDXL peut etre lent
+
+realestate:
+  hdr:
+    exposure_weight: 1.0
+    contrast_weight: 1.0
+    saturation_weight: 1.0
+  perspective:
+    max_correction_degrees: 15
+  white_balance:
+    algorithm: "grey_world"  # grey_world | max_white / learning_based
+  window_pull:
+    sam_model: "vit_h"
+    feather_radius: 5
+  sky_replacement:
+    sam_model: "vit_h"
+    sdxl_steps: 25
+    sdxl_cfg: 7.5
+  export:
+    long_edge_px: 3500
+    max_size_mb: 9
+    initial_quality: 95
+    min_quality: 75
+
+stickers:
+  stroke_mm: 3
+  stroke_dpi: 300  # 3mm a 300dpi = ~35px
+  shader:
+    type: "holographic"  # holographic / glossy
+    noise_scale: 0.05
+    gradient_colors: ["#FF00FF", "#00FFFF", "#FFFF00"]
+
+prints:
+  controlnet:
+    model: "depth"  # depth / canny
+    strength: 0.85
+  sdxl:
+    steps: 30
+    cfg: 7.5
+    sampler: "euler_a"
+  mockup:
+    scene: "cozy_living_room"
+    resolution: [1920, 1080]

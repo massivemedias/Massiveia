@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+*.pyo
+.env
+venv/
+data/uploads/*
+data/outputs/*
+data/temp/*
+logs/*.log
+comfyui/models/*
+!.gitkeep
+.DS_Store
+*.egg-info/
+dist/
+build/
