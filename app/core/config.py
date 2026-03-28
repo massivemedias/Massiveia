@@ -41,7 +41,7 @@ class FastAPIConfig(BaseModel):
 class GradioConfig(BaseModel):
     host: str = "0.0.0.0"
     port: int = 7860
-    auth_user: str = "eric"
+    auth_user: str = "admin"
     auth_pass: str = "changeme"
 
 
@@ -135,6 +135,18 @@ class PrintsConfig(BaseModel):
     mockup: MockupConfig = MockupConfig()
 
 
+class OllamaConfig(BaseModel):
+    host: str = "127.0.0.1"
+    port: int = 11434
+    model: str = "mistral:7b-instruct-q4_K_M"
+    timeout: int = 120
+    gpu_layers: int = 0  # 0 = full CPU, pas de VRAM utilisee
+
+    @property
+    def base_url(self) -> str:
+        return f"http://{self.host}:{self.port}"
+
+
 # --- Config principale ---
 
 class Settings(BaseSettings):
@@ -152,6 +164,7 @@ class Settings(BaseSettings):
     realestate: RealEstateConfig = RealEstateConfig()
     stickers: StickersConfig = StickersConfig()
     prints: PrintsConfig = PrintsConfig()
+    ollama: OllamaConfig = OllamaConfig()
 
     # Chemins
     data_dir: Path = DATA_DIR
@@ -241,6 +254,17 @@ def get_settings() -> Settings:
         if comfyui_port:
             cdata["port"] = int(comfyui_port)
         yaml_data["comfyui"] = cdata
+
+    # Ollama overrides
+    ollama_host = os.getenv("OLLAMA_HOST")
+    ollama_port = os.getenv("OLLAMA_PORT")
+    if ollama_host or ollama_port:
+        odata = yaml_data.get("ollama", {})
+        if ollama_host:
+            odata["host"] = ollama_host
+        if ollama_port:
+            odata["port"] = int(ollama_port)
+        yaml_data["ollama"] = odata
 
     merged = {**yaml_data, **env_overrides}
     return Settings(**merged)

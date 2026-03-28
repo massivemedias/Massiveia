@@ -57,3 +57,10 @@ prints:
   mockup:
     scene: "cozy_living_room"
     resolution: [1920, 1080]
+
+ollama:
+  host: "127.0.0.1"
+  port: 11434
+  model: "mistral:7b-instruct-q4_K_M"
+  timeout: 120
+  gpu_layers: 0  # 0 = CPU-only, sanctuarise la VRAM pour ComfyUI

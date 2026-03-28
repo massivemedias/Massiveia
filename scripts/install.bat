@@ -85,6 +85,30 @@ python -c "import fastapi; print(f'FastAPI: {fastapi.__version__}')"
 python -c "import gradio; print(f'Gradio: {gradio.__version__}')"
 python -c "import cv2; print(f'OpenCV: {cv2.__version__}')"
 
+REM --- Verification Ollama ---
+echo.
+echo ========================================
+echo   OLLAMA (LLM local)
+echo ========================================
+ollama --version >nul 2>&1
+if errorlevel 1 (
+    echo [INFO] Ollama non detecte.
+    echo        Installe-le : winget install Ollama.Ollama
+    echo        Ou telecharge depuis https://ollama.com/download/windows
+    echo        Puis lance scripts\setup_ollama.bat
+) else (
+    echo [OK] Ollama detecte
+    ollama --version
+    echo.
+    echo Configuration CPU-only pour sanctuariser la VRAM...
+    setx OLLAMA_NUM_GPU 0 >nul 2>&1
+    setx OLLAMA_MAX_LOADED_MODELS 1 >nul 2>&1
+    echo [OK] OLLAMA_NUM_GPU=0 (CPU-only)
+    echo.
+    echo Telechargement du modele Mistral 7B...
+    ollama pull mistral:7b-instruct-q4_K_M
+)
+
 REM --- Creation du .env ---
 if not exist .env (
     echo.
@@ -93,14 +117,27 @@ if not exist .env (
     echo [ACTION] Edite le fichier .env avec tes parametres avant de lancer le serveur.
 )
 
+REM --- Creation des dossiers data ---
+if not exist data\uploads mkdir data\uploads
+if not exist data\temp mkdir data\temp
+if not exist data\outputs\realestate mkdir data\outputs\realestate
+if not exist data\outputs\stickers mkdir data\outputs\stickers
+if not exist data\outputs\prints mkdir data\outputs\prints
+if not exist logs mkdir logs
+echo [OK] Dossiers data/ et logs/ crees
+
 echo.
 echo ========================================
 echo   INSTALLATION TERMINEE
 echo ========================================
 echo.
 echo Prochaines etapes :
-echo   1. Edite le fichier .env
+echo   1. Edite le fichier .env (COMFYUI_PATH, API_SECRET_KEY)
 echo   2. Installe ComfyUI separement (voir docs)
-echo   3. Lance le serveur : python -m app.main
+echo   3. Lance tout : scripts\start.bat
+echo.
+echo Ou lance les services un par un :
+echo   ollama serve
+echo   python -m app.main
 echo.
 pause

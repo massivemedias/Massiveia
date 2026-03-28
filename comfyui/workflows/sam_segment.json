@@ -1,0 +1,44 @@
+{
+  "1": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "input.png",
+      "upload": "image"
+    }
+  },
+  "2": {
+    "class_type": "SAMModelLoader",
+    "inputs": {
+      "model_name": "sam_vit_h_4b8939.pth"
+    }
+  },
+  "3": {
+    "class_type": "GroundingDinoModelLoader",
+    "inputs": {
+      "model_name": "GroundingDINO_SwinT_OGC"
+    }
+  },
+  "4": {
+    "class_type": "GroundingDinoSAMSegment",
+    "inputs": {
+      "grounding_dino_model": ["3", 0],
+      "sam_model": ["2", 0],
+      "image": ["1", 0],
+      "prompt": "window",
+      "threshold": 0.3
+    }
+  },
+  "5": {
+    "class_type": "MaskToImage",
+    "inputs": {
+      "mask": ["4", 1]
+    }
+  },
+  "6": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "images": ["5", 0],
+      "filename_prefix": "massive-ia/sam_mask"
+    }
+  }
+}

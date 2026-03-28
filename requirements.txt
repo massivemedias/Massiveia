@@ -23,7 +23,7 @@ Pillow==11.1.*
 scikit-image==0.24.*    # Utilitaires image complementaires
 
 # === Utilitaires ===
-aiofiles==24.1.*
+aiofiles>=22.0,<24.0    # Gradio 5.20 exige <24.0
 loguru==0.7.*           # Logging avance
 tqdm==4.67.*
 

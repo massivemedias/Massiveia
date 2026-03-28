@@ -1,0 +1,22 @@
+# Massive IA - Configuration Cloudflare Tunnel
+#
+# Tunnel : massive-ia-cli
+# ID     : 32328563-4202-4a7a-9b49-fecce4a5976f
+#
+# Lancer le tunnel :
+#   cloudflared tunnel --config config/cloudflared.yml run massive-ia-cli
+
+tunnel: 32328563-4202-4a7a-9b49-fecce4a5976f
+credentials-file: C:\Users\Maudite Machine\.cloudflared\32328563-4202-4a7a-9b49-fecce4a5976f.json
+
+ingress:
+  # Dashboard Gradio (acces protege par login/password)
+  - hostname: lens.massivemedias.com
+    service: http://localhost:8000
+
+  # API publique pour le site MassiveMedias (stickers, prints, chat)
+  - hostname: api.massivemedias.com
+    service: http://localhost:8000
+
+  # Catch-all obligatoire
+  - service: http_status:404
